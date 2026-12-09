@@ -1,0 +1,88 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$Y$ consists of the triples in the closed cube $[0,1]^3$ whose largest coordinate is attained at least twice.",
+      "id": "hull-model",
+      "lean_fragment": "∀ i, (0 ≤ g i ∧ g i ≤ 1) ∧ g i ≤ AgyingiGabaIsbell.otherMax g i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Thus $g\\le_q h$ means $q(g,h)=0$, equivalently $h_i\\le g_i$ for every $i$. For this order the meet is the coordinatewise maximum.",
+      "id": "specialization-and-operations",
+      "lean_fragment": "∀ i, h i ≤ g i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$a\\vee(b\\wedge c)=(a\\vee b)\\wedge c$$",
+      "id": "modular-identity",
+      "lean_fragment": "join a.val (meet b.val c.val) = meet (join a.val b.val) c.val",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5c19a97f89c456b5ecec7ecd8a0697bab3f7f793",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition states the modular identity for every ordered triple a,b,c from the full real three-coordinate hull with a ≤_q c, using the intrinsic meet and join of the hull.",
+      "credit": "Collins Amburo Agyingi and Yaé Ulrich Gaba pose the question and conjecture modularity in arXiv:2611.32417v2, Section 8, Problem 8.4 and the next paragraph, p. 18. Lemma 5.1, Theorem 5.2 and Proposition 5.3 supply the coordinate model, the clipping map and nondistributivity.",
+      "motivation": "Proposition 5.3 exhibits the diamond M₃ as a sublattice of the specialization order, establishing nondistributivity. Problem 8.4 asks whether the same lattice satisfies the modular identity.",
+      "statement": "Is the specialization lattice $(Y,\\le_q)$ of the Isbell hull of the unit equilateral three-point metric space modular? In other words, for every $a,b,c\\in Y$ with $a\\le_q c$, does\n$$a\\vee(b\\wedge c)=(a\\vee b)\\wedge c$$\nhold, with the join and meet taken in $(Y,\\le_q)$?",
+      "title": "Modularity of the equilateral three-point Isbell hull (Agyingi–Gaba, Problem 8.4)"
+    },
+    "zh": {
+      "contribution": "冻结命题对包络内全部实数坐标三元组 a、b、c 量化，在 a ≤_q c 时要求该包络的交与并满足模律。",
+      "credit": "Collins Amburo Agyingi 与 Yaé Ulrich Gaba 在 arXiv:2611.32417v2 第 8 节第 18 页提出问题 8.4，并在下一段猜测模性。引理 5.1、定理 5.2 与命题 5.3 分别给出坐标模型、截断映射与非分配性。",
+      "motivation": "命题 5.3 在特化格中构造了菱形子格 M₃，因而该格不具分配性。问题 8.4 询问同一格是否满足模律。",
+      "statement": "单位等边三点度量空间的 Isbell 包络的特化格 $(Y,\\le_q)$ 是否为模格？也就是说，对任意满足 $a\\le_q c$ 的 $a,b,c\\in Y$，是否都有\n$$a\\vee(b\\wedge c)=(a\\vee b)\\wedge c,$$\n其中并和交取自 $(Y,\\le_q)$？",
+      "title": "等边三点 Isbell 包络特化格的模性（Agyingi–Gaba 问题 8.4 第一问）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-010155-139E-AgyingiGabaEquilateralIsbellHullModularity",
+  "review_scope": {
+    "boundary_cases": "The law includes a = c and imposes no extra condition on b. All real coordinate values in [0,1] are included.",
+    "correspondence": {
+      "conclusion": "The universal equality is exactly the modular law asked in the first sentence of Problem 8.4 and displayed in the following paragraph.",
+      "correspondence": "The formulas give the intrinsic meet and join in the specialization lattice. Coordinatewise maximum stays in Y. The monotone clipping ρ fixes Y, lies below its argument and has image in Y, giving the greatest point of Y below the coordinatewise minimum in the usual order. The two sides are computed using the intrinsic operations in the previous clause. Equality of their coordinate functions is equivalent to equality of the corresponding subtype values.",
+      "definitions": "For each i, the cyclic indices i + 1 and i + 2 visit the other two points. The inequalities against their maximum say exactly that no coordinate is a unique maximum. Specializes g h is the reverse coordinatewise order. The meet is the coordinatewise maximum and the join is ρ of the coordinatewise minimum, where ρ clips each coordinate against the maximum of the other two.",
+      "hypotheses": "The sole order hypothesis is Specializes a.val c.val, meaning a ≤_q c.",
+      "reviewer": "site-review-zpl7PsXNC23gQglno1nHjQsJ4qh6i5qvIG0lwL60f7w",
+      "scope": "The source's fixed equilateral three-point Isbell hull is the domain. The exact modularity assertion also determines the answer to the adjacent pentagon question for this hull. The general existence question over bounded q-hyperconvex spaces has its own target.",
+      "source_statement": "arXiv:2611.32417v2, Section 8, Problem 8.4, first sentence, p. 18, and the following paragraph giving the modular identity. The cross-reference written as Theorem 5.1 points to Lemma 5.1."
+    },
+    "dependencies": "Lemma 5.1 and Theorem 5.2 justify interpreting the functions in the target as the two lattice operations. Proposition 5.3 establishes the separate nondistributivity result.",
+    "domains": "Three real coordinates in [0,1] with the maximum attained at least twice, indexed by Fin 3.",
+    "nonvacuity": "The hypothesis holds with a = (1,1,1) and c = (0,0,0), which are distinct points of Y.",
+    "preparer": "site-publication-5c19a97f89c456b5ecec7ecd8a0697bab3f7f793",
+    "reviewer": "site-review-zpl7PsXNC23gQglno1nHjQsJ4qh6i5qvIG0lwL60f7w",
+    "source_sha256": "18b35d04084456097273305b13e72946cb5e330b4db9314bfc7388738a1bfde3",
+    "target_digest": "2d85d6ef33c3985a1e9caa5cb6ca594e80bc7f4c042dedd3bd7f1ee011b73cd5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Collins Amburo Agyingi",
+      "Yaé Ulrich Gaba"
+    ],
+    "locator": "§8, Problem 8.4, first question, p. 18. The hull model is Lemma 5.1, pp. 10–11.",
+    "path": "README.md",
+    "prior_credit": "Agyingi and Gaba pose the question and conjecture modularity in §8. Lemma 5.1 identifies the hull and its order, Theorem 5.2 gives the coordinate retraction, and Proposition 5.3 proves nondistributivity.",
+    "revision": "5c19a97f89c456b5ecec7ecd8a0697bab3f7f793",
+    "sha256": "18b35d04084456097273305b13e72946cb5e330b4db9314bfc7388738a1bfde3"
+  },
+  "source_digest": "18b35d04084456097273305b13e72946cb5e330b4db9314bfc7388738a1bfde3",
+  "sources": {
+    "README.md": {
+      "sha256": "18b35d04084456097273305b13e72946cb5e330b4db9314bfc7388738a1bfde3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Basic.Real.Basic\n\n/-- The maximum of the two coordinates other than `i`, using cyclic indices. -/\nnoncomputable def AgyingiGabaIsbell.otherMax (g : Fin 3 → ℝ) (i : Fin 3) : ℝ :=\n  max (g (i + 1)) (g (i + 2))\n\n/-- The cube points whose maximum is attained at least twice, as in Lemma 5.1. -/\ndef AgyingiGabaIsbell.IsPoint (g : Fin 3 → ℝ) : Prop :=\n  ∀ i, (0 ≤ g i ∧ g i ≤ 1) ∧ g i ≤ AgyingiGabaIsbell.otherMax g i\n\ndef AgyingiGabaIsbell.Point : Type :=\n  {g : Fin 3 → ℝ // AgyingiGabaIsbell.IsPoint g}\n\n/-- The specialization order of the directed distance in Lemma 5.1. -/\ndef AgyingiGabaIsbell.Specializes (g h : Fin 3 → ℝ) : Prop :=\n  ∀ i, h i ≤ g i\n\n/-- On hull points, the meet in the reverse coordinatewise order. -/\nnoncomputable def AgyingiGabaIsbell.meet (g h : Fin 3 → ℝ) : Fin 3 → ℝ :=\n  fun i => max (g i) (h i)\n\n/-- On hull points, the join is the coordinatewise minimum capped by the other coordinates. -/\nnoncomputable def AgyingiGabaIsbell.join (g h : Fin 3 → ℝ) : Fin 3 → ℝ :=\n  let m : Fin 3 → ℝ := fun i => min (g i) (h i)\n  fun i => min (m i) (AgyingiGabaIsbell.otherMax m i)\n\nopen AgyingiGabaIsbell\n\n/-- Agyingi and Gaba, arXiv:2611.32417v2, Problem 8.4, first question. -/\ndef wishpool_target_prop : Prop :=\n  ∀ a b c : Point, Specializes a.val c.val →\n    join a.val (meet b.val c.val) = meet (join a.val b.val) c.val\n",
+    "state": "preparing",
+    "target_digest": "2d85d6ef33c3985a1e9caa5cb6ca594e80bc7f4c042dedd3bd7f1ee011b73cd5"
+  },
+  "target_id": "proposition"
+}

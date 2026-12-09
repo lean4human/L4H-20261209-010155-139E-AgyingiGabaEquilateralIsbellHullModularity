@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The coordinates may equal 0 or 1. The maximum may be attained in two or all three coordinates.",
+      "clause": "hull-model",
+      "conclusion": "The subtype implements the full hull model Y of Lemma 5.1.",
+      "definitions": "For each i, the cyclic indices i + 1 and i + 2 visit the other two points. The inequalities against their maximum say exactly that no coordinate is a unique maximum.",
+      "dependencies": "Lemma 5.1 identifies this cube model with the Isbell hull by an isometry.",
+      "hypotheses": "Every coordinate is in the real closed interval [0,1]. The original equilateral space has three points and distance 1 off the diagonal.",
+      "nonvacuity": "The constant triples 0 and 1 and the paper's three embedded points all lie in Y.",
+      "quantifiers": "The type Point contains all functions from Fin 3 to ℝ satisfying the condition at all three coordinates.",
+      "scope_and_credit": "The three-point coordinate model and its identification with the hull are due to Collins Amburo Agyingi and Yaé Ulrich Gaba.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "These formulas apply to comparable points, coincident points and the endpoints, as well as pairs whose coordinatewise minimum has a unique maximum.",
+      "clause": "specialization-and-operations",
+      "conclusion": "The formulas give the intrinsic meet and join in the specialization lattice. Coordinatewise maximum stays in Y. The monotone clipping ρ fixes Y, lies below its argument and has image in Y, giving the greatest point of Y below the coordinatewise minimum in the usual order.",
+      "definitions": "Specializes g h is the reverse coordinatewise order. The meet is the coordinatewise maximum and the join is ρ of the coordinatewise minimum, where ρ clips each coordinate against the maximum of the other two.",
+      "dependencies": "Lemma 5.1 gives the reverse order. The proof of Theorem 5.2 supplies ρ and shows that sorting the input values as s ≤ t ≤ u gives output s,t,t in the same positions.",
+      "hypotheses": "The distance q(g,h) takes the maximum of the three positive parts of h_i−g_i, so it is zero precisely under the stated coordinate inequalities.",
+      "nonvacuity": "For the paper's two points (0,1,1) and (1,0,1), the join by clipping is (0,0,0) and the meet is (1,1,1).",
+      "quantifiers": "For every pair of points in Y, the order comparison is taken at each of the three coordinates. The meet and join formulas take any such pair as input.",
+      "scope_and_credit": "The order and clipping map come from the authors' Section 5. Intrinsic operations are used throughout the modular identity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The law includes a = c and imposes no extra condition on b. All real coordinate values in [0,1] are included.",
+      "clause": "modular-identity",
+      "conclusion": "The universal equality is exactly the modular law asked in the first sentence of Problem 8.4 and displayed in the following paragraph.",
+      "definitions": "The two sides are computed using the intrinsic operations in the previous clause. Equality of their coordinate functions is equivalent to equality of the corresponding subtype values.",
+      "dependencies": "Lemma 5.1 and Theorem 5.2 justify interpreting the functions in the target as the two lattice operations. Proposition 5.3 establishes the separate nondistributivity result.",
+      "hypotheses": "The sole order hypothesis is Specializes a.val c.val, meaning a ≤_q c.",
+      "nonvacuity": "The hypothesis holds with a = (1,1,1) and c = (0,0,0), which are distinct points of Y.",
+      "quantifiers": "The proposition universally quantifies a, b and c as independent points of the same full hull Y, with the sole stated order constraint on a and c.",
+      "scope_and_credit": "Agyingi and Gaba pose and conjecture modularity in Section 8. By the pentagon criterion, the adjacent fixed-Y question asks for an equivalent test with the opposite answer. The final clause quantifies existentially over bounded q-hyperconvex spaces.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "913078adff0454a95bf9a6aff4d677a2a7e532f62ab52e53a331b196fdd1856e",
+  "repository": "lean4human/L4H-20261209-010155-139E-AgyingiGabaEquilateralIsbellHullModularity",
+  "reviewer_operation": "site-review-zpl7PsXNC23gQglno1nHjQsJ4qh6i5qvIG0lwL60f7w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Lemma 5.1, pp. 10–11 of arXiv:2611.32417v2, identifies the fixed hull with the specified real triples and proves the reverse coordinatewise specialization order. The coordinatewise maximum stays in the hull because each coordinate is bounded by the maximum of the other two in each input. The clipping of Theorem 5.2 is coordinatewise monotone, fixes the hull and lies below its input in the usual coordinate order, so applied to the coordinatewise minimum it gives the intrinsic join for the specialization order. The bilingual statement and the formal proposition therefore express the exact one-hypothesis identity displayed after Problem 8.4, over the full hull from its first sentence. By the modular-lattice pentagon criterion, the adjacent fixed-hull pentagon question is equivalent to negating this proposition. The final existence clause has a different quantified domain. Proposition 5.3 establishes nondistributivity, and the paper reports sampling and explicitly conjectures modularity.",
+  "source_digest": "18b35d04084456097273305b13e72946cb5e330b4db9314bfc7388738a1bfde3",
+  "target_id": "proposition"
+}
