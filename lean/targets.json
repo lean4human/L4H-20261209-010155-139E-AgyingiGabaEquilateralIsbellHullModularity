@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-010155-139E-AgyingiGabaEquilateralIsbellHullModularity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is the specialization lattice $(Y,\\le_q)$ of the Isbell hull of the unit equilateral three-point metric space modular? In other words, for every $a,b,c\\in Y$ with $a\\le_q c$, does\n$$a\\vee(b\\wedge c)=(a\\vee b)\\wedge c$$\nhold, with the join and meet taken in $(Y,\\le_q)$?",
+          "title": "Modularity of the equilateral three-point Isbell hull (Agyingi–Gaba, Problem 8.4)",
+          "value": "Proposition 5.3 proves that this specialization lattice is nondistributive. The question asks whether the same concrete hull satisfies the modular law, a strictly weaker lattice identity."
+        },
+        "zh": {
+          "statement": "单位等边三点度量空间的 Isbell 包络的特化格 $(Y,\\le_q)$ 是否为模格？也就是说，对任意满足 $a\\le_q c$ 的 $a,b,c\\in Y$，是否都有\n$$a\\vee(b\\wedge c)=(a\\vee b)\\wedge c,$$\n其中并和交取自 $(Y,\\le_q)$？",
+          "title": "等边三点 Isbell 包络特化格的模性（Agyingi–Gaba 问题 8.4 第一问）",
+          "value": "命题 5.3 证明这个特化格不具分配性。第一问判定同一具体包络是否满足严格较弱的模律。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Collins Amburo Agyingi",
+          "Yaé Ulrich Gaba"
+        ],
+        "locator": "§8, Problem 8.4, first question, p. 18. The hull model is Lemma 5.1, pp. 10–11.",
+        "path": "README.md",
+        "prior_credit": "Agyingi and Gaba pose the question and conjecture modularity in §8. Lemma 5.1 identifies the hull and its order, Theorem 5.2 gives the coordinate retraction, and Proposition 5.3 proves nondistributivity.",
+        "revision": "5c19a97f89c456b5ecec7ecd8a0697bab3f7f793",
+        "sha256": "18b35d04084456097273305b13e72946cb5e330b4db9314bfc7388738a1bfde3"
+      },
+      "state": "preparing",
+      "target_digest": "2d85d6ef33c3985a1e9caa5cb6ca594e80bc7f4c042dedd3bd7f1ee011b73cd5"
+    }
+  }
 }
